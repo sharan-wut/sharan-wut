@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="224" viewBox="0 0 440 224" role="img" aria-label="My top projects: LifeOS, Tree Todo, Campus Lost and Found">
+  <rect width="440" height="224" fill="#04050c"/>
+  <g font-family="Consolas,'Courier New',ui-monospace,monospace">
+    <text x="28" y="38" font-size="14" fill="#5b6a92">+-- ~/projects --------------------------------+</text><text x="28" y="60" font-size="14" fill="#cfe0ff">|                                              |</text><text x="28" y="82" font-size="14" fill="#22d3ee">| lifeos                               next.js |</text><text x="28" y="104" font-size="14" fill="#22d3ee">| treetodo                              prisma |</text><text x="28" y="126" font-size="14" fill="#22d3ee">| campus-lost-found                    express |</text><text x="28" y="148" font-size="14" fill="#cfe0ff">|                                              |</text><text x="28" y="170" font-size="14" fill="#5b6a92">+----------------------------------------------+</text>
+    <text x="28" y="204" font-size="14"><tspan fill="#34d399">$</tspan><tspan fill="#5b6a92"> ls -1 projects/</tspan><tspan fill="#22d3ee">_</tspan></text>
+  </g>
+</svg>
