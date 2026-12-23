@@ -50,6 +50,12 @@ Report, search and claim lost items, with JWT auth and an admin dashboard.
 TypeScript · JavaScript · Python · C · Next.js · React · Node.js · Express ·
 Tailwind · PostgreSQL · MongoDB · Prisma · Supabase · Pandas · Git · Vitest
 
+## GitHub stats
+
+<div align="center">
+  <img src="./assets/stats.svg" width="440" alt="My GitHub stats: repos, contributions, followers and top languages" />
+</div>
+
 ## Contribution graph
 
 <div align="center">
