@@ -132,7 +132,11 @@ def main():
     try:
         token = access_token(client_id, client_secret, refresh)
         data = now_playing(token)
-    except Exception as exc:  # network or auth problem: never break the workflow
+    except urllib.error.HTTPError as exc:  # show Spotify's own message, it says what is wrong
+        detail = exc.read().decode("utf-8", "replace")
+        print(f"Spotify request failed: {exc} {detail}")
+        return
+    except Exception as exc:  # network problem: never break the workflow
         print(f"Spotify request failed: {exc}")
         return
 
