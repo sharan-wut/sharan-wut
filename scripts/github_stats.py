@@ -23,7 +23,7 @@ DIM = "#5b6a92"
 INK = "#cfe0ff"
 CYAN = "#22d3ee"
 
-W, H, FS = 440, 192, 14
+W, H, FS = 440, 236, 14
 BOX = 46          # characters inside the box border
 INSIDE = BOX - 4
 
@@ -31,7 +31,12 @@ QUERY = """
 query($login: String!) {
   user(login: $login) {
     followers { totalCount }
-    contributionsCollection { contributionCalendar { totalContributions } }
+    contributionsCollection {
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { date contributionCount } }
+      }
+    }
     repositories(privacy: PUBLIC, first: 100, ownerAffiliations: OWNER) {
       totalCount
       nodes {
@@ -61,6 +66,30 @@ def graphql(tok: str) -> dict:
         return json.loads(r.read())
 
 
+def streaks(calendar: dict) -> tuple[int, int]:
+    """Return (current streak, longest streak) in days."""
+    days = []
+    for week in calendar["weeks"]:
+        for day in week["contributionDays"]:
+            days.append(day["contributionCount"] > 0)
+    if not days:
+        return 0, 0
+
+    # today can still be empty, so a zero on the last day does not break the streak
+    tail = days[:-1] if not days[-1] else days
+    current = 0
+    for active in reversed(tail):
+        if not active:
+            break
+        current += 1
+
+    longest = run = 0
+    for active in days:
+        run = run + 1 if active else 0
+        longest = max(longest, run)
+    return current, longest
+
+
 def collect(data: dict) -> dict:
     user = data["data"]["user"]
     repos = user["repositories"]
@@ -71,9 +100,13 @@ def collect(data: dict) -> dict:
         if name:
             langs[name] = langs.get(name, 0) + 1
     top = sorted(langs, key=lambda k: (-langs[k], k)) if langs else []
+    calendar = user["contributionsCollection"]["contributionCalendar"]
+    current, longest = streaks(calendar)
     return {
         "repos": repos["totalCount"],
-        "contributions": user["contributionsCollection"]["contributionCalendar"]["totalContributions"],
+        "contributions": calendar["totalContributions"],
+        "streak": f"{current} d",
+        "longest": f"{longest} d",
         "followers": user["followers"]["totalCount"],
         "langs": top[:3],
     }
@@ -96,6 +129,8 @@ def card(stats: dict) -> str:
     rows = [
         ("repos", f"{stats['repos']}"),
         ("contributions", f"{stats['contributions']}"),
+        ("streak", stats["streak"]),
+        ("longest streak", stats["longest"]),
         ("followers", f"{stats['followers']}"),
         ("top", "  ".join(stats["langs"]) or "building"),
     ]

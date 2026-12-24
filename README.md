@@ -53,7 +53,7 @@ Tailwind · PostgreSQL · MongoDB · Prisma · Supabase · Pandas · Git · Vite
 ## GitHub stats
 
 <div align="center">
-  <img src="./assets/stats.svg" width="440" alt="My GitHub stats: repos, contributions, followers and top languages" />
+  <img src="./assets/stats.svg" width="440" alt="My GitHub stats: repos, contributions, streak, longest streak, followers and top languages" />
 </div>
 
 ## Contribution graph
