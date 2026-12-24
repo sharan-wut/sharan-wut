@@ -20,6 +20,10 @@ import secrets
 import urllib.parse
 import urllib.request
 import webbrowser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+TOKEN_FILE = ROOT / ".preview" / "spotify_refresh_token.txt"
 
 REDIRECT = "http://127.0.0.1:8888/callback"
 SCOPES = "user-read-currently-playing user-read-playback-state"
@@ -92,8 +96,13 @@ def main():
     server.handle_request()
 
     if "refresh_token" in result:
+        TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
+        TOKEN_FILE.write_text(result["refresh_token"].strip(), encoding="utf-8")
         print("\nSPOTIFY_REFRESH_TOKEN=" + result["refresh_token"])
-        print("\nAdd this, the client id and the client secret as repository secrets.")
+        print(f"\nSaved to {TOKEN_FILE}")
+        print("Set it with one of these, so no character is lost in a copy:")
+        print(f'  PowerShell: gh secret set SPOTIFY_REFRESH_TOKEN --body (Get-Content "{TOKEN_FILE}" -Raw).Trim()')
+        print(f'  Bash:       gh secret set SPOTIFY_REFRESH_TOKEN < "{TOKEN_FILE}"')
     else:
         print("\nNo refresh token received.", result.get("error", ""))
 
